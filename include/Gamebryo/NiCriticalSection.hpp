@@ -4,7 +4,7 @@
 
 namespace CommonLib {
 
-  class NiCriticalSection
+  class alignas(128) NiCriticalSection
   {
     public:
 
@@ -13,6 +13,6 @@ namespace CommonLib {
       std::uint32_t m_uiLockCount;
   };
 
-  static_assert(sizeof(NiCriticalSection) == 0x20, "NiCriticalSection has wrong size");
+  static_assert(sizeof(NiCriticalSection) == 0x80, "NiCriticalSection has wrong size");
   
 } // namespace CommonLib

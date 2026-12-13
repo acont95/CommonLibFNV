@@ -4,11 +4,13 @@
 
 namespace CommonLib {
 
+  class TESObjectREFR;
+
   class TESBoundObject : public TESObject
   {
     public:
-      TESBoundObject();
-      virtual ~TESBoundObject();
+      virtual NiAVObject* Clone3D(TESObjectREFR *);
+      virtual bool ReplaceModel(const char *);
 
       struct BOUND_DATA
       {
