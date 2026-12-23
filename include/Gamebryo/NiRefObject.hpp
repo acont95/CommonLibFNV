@@ -8,6 +8,7 @@ namespace CommonLib {
     public:
       NiRefObject();
       virtual ~NiRefObject();
+      virtual void DeleteThis();
 
       std::uint32_t m_uiRefCount;
   };

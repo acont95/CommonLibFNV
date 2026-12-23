@@ -6,6 +6,7 @@
 namespace CommonLib {
 
   class NiObjectNET;
+  class NiUpdateData;
 
   class NiTimeController : public NiObject
   {
@@ -36,6 +37,19 @@ namespace CommonLib {
       float m_fScaledTime;
       NiObjectNET *m_pkTarget;
       NiPointer<NiTimeController> m_spNext;
+
+      virtual ~NiTimeController();
+
+      virtual void  Start(float afTime);
+      virtual void  Stop();
+      virtual void  Update(NiUpdateData* arData);
+      virtual void  SetTarget(NiObjectNET* apTarget);
+      virtual bool  IsTransformController() const;
+      virtual bool  IsVertexController() const;
+      virtual float ComputeScaledTime(float afTime);
+      virtual void  OnPreDisplay();
+      virtual bool  IsStreamable() const;
+      virtual bool  TargetIsRequiredType() const;
   };
 
   static_assert(sizeof(NiTimeController) == 0x34, "NiTimeController has wrong size");
